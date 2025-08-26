@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Die Skuur Guest House & Events</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/dieskuurlogo.png">
+
+    <style>
+        :root {
+            --primary-gold: #D4A574;
+            --deep-brown: #8B4513;
+            --warm-cream: #F5F1E8;
+            --forest-green: #2C5530;
+            --soft-gray: #6C757D;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: var(--warm-cream);
+        }
+
+        .page-header {
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(44, 85, 48, 0.85), rgba(139, 69, 19, 0.75)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23F5F1E8" width="1200" height="400"/><path fill="%23D4A574" opacity="0.4" d="M0,300 Q300,250 600,300 T1200,300 L1200,400 L0,400 Z"/><circle fill="%238B4513" opacity="0.3" cx="300" cy="100" r="80"/><circle fill="%232C5530" opacity="0.2" cx="900" cy="150" r="120"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--deep-brown) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--deep-brown) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--forest-green));
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--primary-gold);
+        }
+
+        .story-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .vision-mission-card {
+            background: linear-gradient(135deg, var(--primary-gold), #E6C896);
+            color: var(--deep-brown);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .vision-mission-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.4);
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            margin: 1rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .team-card:hover::before {
+            left: 100%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-gold), var(--forest-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .location-highlight {
+            background: linear-gradient(135deg, var(--forest-green), var(--deep-brown));
+            color: white;
+            padding: 4rem 0;
+            border-radius: 30px;
+            margin: 3rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: var(--primary-gold);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            padding: 0 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 50%;
+            margin-right: calc(50% + 1rem);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 50%;
+            margin-left: calc(50% + 1rem);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            display: block;
+        }
+
+        .text-gold {
+            color: var(--primary-gold) !important;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                height: 40vh;
+            }
+            .timeline::before {
+                left: 30px;
+            }
+            .timeline-item::before {
+                left: 30px;
+            }
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+  <img src="assets/dieskuurlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4">Our Story</h1>
+                    <p class="lead">Discover the heart and soul behind Die Skuur Guest House & Events</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Our Beginning -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Where Dreams Take Root</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="story-card">
+                        <h3 class="text-gold mb-4">The Beginning of Something Beautiful</h3>
+                        <p class="lead">Every great story has a beginning, and ours started with a simple yet powerful dream - to create a place where love stories unfold, where travelers find their home away from home, and where every celebration becomes an unforgettable memory.</p>
+                        
+                        <p>Located in the peaceful embrace of Gatkoppies, Postmasburg, Die Skuur Guest House and Events was born from our passion for hospitality and our belief that every moment deserves to be special. We saw an opportunity to bridge the gap between the tranquil countryside and the convenience of town life, creating the perfect setting for both intimate gatherings and grand celebrations.</p>
+                        
+                        <p>What started as a vision has blossomed into a reality where we cater to everything from fairy-tale weddings to comfortable overnight stays. We believe that hospitality is not just about providing a service - it's about creating experiences that touch the heart and leave lasting impressions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="vision-mission-card">
+                        <i class="fas fa-eye fa-3x mb-3"></i>
+                        <h3>Our Vision</h3>
+                        <p>To be the premier destination in the Northern Cape for unforgettable events and comfortable accommodations, where every guest feels like family and every celebration becomes a cherished memory.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="vision-mission-card">
+                        <i class="fas fa-heart fa-3x mb-3"></i>
+                        <h3>Our Mission</h3>
+                        <p>To provide exceptional hospitality services that exceed expectations, creating magical moments through personalized attention, beautiful settings, and genuine care for every guest who walks through our doors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">The Heart Behind Die Skuur</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4 class="text-gold mb-3">Lucian Tait</h4>
+                        <p class="mb-0">Co-Founder & Operations Manager</p>
+                        <p class="small text-muted mb-3">+27 78 951 5065</p>
+                        <p>Lucian brings years of experience in hospitality management and has a keen eye for detail. He ensures that every aspect of your stay or event runs smoothly, from the initial booking to the final farewell.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4 class="text-gold mb-3">Leonard Tait</h4>
+                        <p class="mb-0">Co-Founder & Creative Director</p>
+                        <p class="small text-muted mb-3">leonardtait@yahoo.com</p>
+                        <p>Leonard's wife specializes in decor and catering, bringing artistic flair and culinary expertise to every event. Together, they create beautiful, memorable experiences that reflect each client's unique style and vision.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Journey Timeline -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5 class="text-gold">The Dream is Born</h5>
+                        <p>We envisioned creating a place where celebrations come to life and guests feel at home. The idea for Die Skuur Guest House and Events took root in our hearts.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5 class="text-gold">Finding Our Home</h5>
+                        <p>We discovered the perfect location at Plot 223 Gatkoppies Plotte, Postmasburg - a place that offers both serenity and accessibility.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5 class="text-gold">Official Registration</h5>
+                        <p>Die Skuur Guest House and Events was officially registered, marking the beginning of our journey to serve the community with exceptional hospitality.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5 class="text-gold">Looking Forward</h5>
+                        <p>We continue to grow and evolve, with plans for our own on-site restaurant to complement our existing services and create even more memorable experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Highlight -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="location-highlight text-center">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <i class="fas fa-map-marker-alt fa-4x mb-4" style="color: var(--primary-gold);"></i>
+                        <h2 class="mb-4">Perfectly Positioned</h2>
+                        <p class="lead">Nestled in the heart of Gatkoppies, Postmasburg, we offer the perfect balance of peaceful countryside living with convenient access to town amenities.</p>
+                        <p>Our location provides the ideal setting for intimate weddings, corporate retreats, family gatherings, and comfortable accommodations for travelers exploring the Northern Cape.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values & Commitments -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">What Drives Us</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stats-card">
+                        <i class="fas fa-handshake fa-3x text-gold mb-3"></i>
+                        <span class="stats-number">100%</span>
+                        <p class="mb-0">Commitment to Excellence</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stats-card">
+                        <i class="fas fa-users fa-3x text-gold mb-3"></i>
+                        <span class="stats-number">∞</span>
+                        <p class="mb-0">Personalized Service</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stats-card">
+                        <i class="fas fa-leaf fa-3x text-gold mb-3"></i>
+                        <span class="stats-number">100%</span>
+                        <p class="mb-0">Sustainable Practices</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stats-card">
+                        <i class="fas fa-heart fa-3x text-gold mb-3"></i>
+                        <span class="stats-number">♥</span>
+                        <p class="mb-0">Love in Every Detail</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--deep-brown); color: white; padding: 3rem 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+  <img src="assets/dieskuurlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+                    <p>Creating unforgettable moments in the heart of Postmasburg.</p>
+                    <p><strong>Plot 223 Gatkoppies Plotte, Postmasburg</strong></p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <p>&copy; 2025 Die Skuur Guest House & Events. Crafted with love.</p>
+                    <div class="social-links">
+                        <i class="fab fa-facebook me-3" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
+                        <i class="fab fa-instagram me-3" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
+                        <i class="fab fa-whatsapp" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.story-card, .team-card, .timeline-content, .stats-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+
+        // CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Die Skuur Guest House & Events</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+        <link rel="icon" type="image/png" href="assets/dieskuurlogo.png">
+
+    <style>
+        :root {
+            --primary-gold: #D4A574;
+            --deep-brown: #8B4513;
+            --warm-cream: #F5F1E8;
+            --forest-green: #2C5530;
+            --soft-gray: #6C757D;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--warm-cream);
+        }
+
+        .hero-section {
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(44, 85, 48, 0.9), rgba(139, 69, 19, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23F5F1E8" width="1200" height="600"/><path fill="%23D4A574" opacity="0.3" d="M0,400 Q300,350 600,400 T1200,400 L1200,600 L0,600 Z"/><circle fill="%238B4513" opacity="0.2" cx="200" cy="150" r="100"/><circle fill="%232C5530" opacity="0.15" cx="1000" cy="200" r="150"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-custom {
+            background: linear-gradient(45deg, var(--primary-gold), #E6C896);
+            border: none;
+            color: var(--deep-brown);
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 165, 116, 0.5);
+            color: var(--deep-brown);
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { top: 30%; left: 70%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--forest-green));
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, var(--forest-green), var(--deep-brown));
+            color: white;
+            padding: 5rem 0;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--deep-brown) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--deep-brown) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .footer {
+            background: var(--deep-brown);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .text-gold {
+            color: var(--primary-gold) !important;
+        }
+
+        .bg-warm {
+            background-color: var(--warm-cream);
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(44, 85, 48, 0.1));
+            border-left: 4px solid var(--primary-gold);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .service-detail-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .service-detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .service-feature i {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(44, 85, 48, 0.1));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.03);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: var(--deep-brown);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+  <img src="assets/dieskuurlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-elements">
+            <div class="floating-element">
+                <i class="fas fa-heart" style="font-size: 3rem;"></i>
+            </div>
+            <div class="floating-element">
+                <i class="fas fa-glass-cheers" style="font-size: 2.5rem;"></i>
+            </div>
+            <div class="floating-element">
+                <i class="fas fa-bed" style="font-size: 3.5rem;"></i>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Our Services</h1>
+                        <p class="hero-subtitle">Creating unforgettable experiences in Postmasburg</p>
+                        <p class="lead mb-4">Discover our comprehensive range of services designed to make your stay and special occasions truly memorable.</p>
+                        <a href="#services" class="btn btn-custom pulse">Explore Our Offerings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Heartfelt Services</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="text-center">
+                            <i class="fas fa-heart service-icon"></i>
+                            <h4 class="text-gold mb-3">Weddings & Events</h4>
+                            <p>Transform your special day into a fairytale. From intimate ceremonies to grand celebrations, we craft moments that last a lifetime with our expert event planning and stunning venues.</p>
+                            <a href="#weddings" class="btn btn-outline-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="text-center">
+                            <i class="fas fa-bed service-icon"></i>
+                            <h4 class="text-gold mb-3">Guest House</h4>
+                            <p>Rest in comfort and style. Our cozy accommodations offer the perfect retreat, close enough to town convenience yet far enough for peaceful tranquility.</p>
+                            <a href="#accommodation" class="btn btn-outline-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="text-center">
+                            <i class="fas fa-utensils service-icon"></i>
+                            <h4 class="text-gold mb-3">Catering & Decor</h4>
+                            <p>Taste the love in every bite. Our culinary artistry combined with beautiful decor creates an atmosphere where every meal becomes a celebration.</p>
+                            <a href="#catering" class="btn btn-outline-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote-card">
+                <p class="mb-0">"Coming soon - our very own restaurant where flavors meet memories, and every dish tells a story of warmth and hospitality."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Services Details -->
+    <section id="weddings" class="section-padding bg-warm">
+        <div class="container">
+            <h2 class="section-title">Weddings & Events</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="service-detail-card">
+                        <h4 class="text-gold mb-3"><i class="fas fa-ring me-2"></i>Wedding Packages</h4>
+                        <p>Our comprehensive wedding packages are designed to make your special day stress-free and magical. We handle every detail so you can focus on creating beautiful memories.</p>
+                        
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Venue setup and decoration</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Professional coordination</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Seating for up to 150 guests</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Bridal suite preparation</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sound system and music setup</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-detail-card">
+                        <h4 class="text-gold mb-3"><i class="fas fa-calendar-alt me-2"></i>Special Events</h4>
+                        <p>From birthday celebrations to corporate events, we provide the perfect setting for any occasion with customizable options to suit your needs.</p>
+                        
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Anniversary parties</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Baby showers and christenings</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Corporate meetings and retreats</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Family reunions</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom event planning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Intimate Wedding</h5>
+                        <div class="price">R5,000</div>
+                        <p>Perfect for small ceremonies with up to 30 guests</p>
+                        <ul class="list-unstyled">
+                            <li>3-hour venue rental</li>
+                            <li>Basic decoration</li>
+                            <li>Sound system</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Standard Celebration</h5>
+                        <div class="price">R8,500</div>
+                        <p>Ideal for medium-sized events with up to 80 guests</p>
+                        <ul class="list-unstyled">
+                            <li>5-hour venue rental</li>
+                            <li>Enhanced decoration</li>
+                            <li>Full audio setup</li>
+                            <li>Basic lighting</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Grand Event</h5>
+                        <div class="price">R12,000</div>
+                        <p>Comprehensive package for up to 150 guests</p>
+                        <ul class="list-unstyled">
+                            <li>8-hour venue rental</li>
+                            <li>Premium decoration</li>
+                            <li>Professional audio/visual</li>
+                            <li>Full lighting package</li>
+                            <li>Dedicated coordinator</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Services Details -->
+    <section id="accommodation" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Guest House Accommodation</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="service-detail-card">
+                        <h4 class="text-gold mb-3"><i class="fas fa-bed me-2"></i>Room Options</h4>
+                        <p>Our guest house offers comfortable and stylish accommodations designed to make you feel at home away from home.</p>
+                        
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Standard Rooms - Cozy and comfortable</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Deluxe Rooms - Extra space and amenities</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Family Suites - Perfect for groups</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Honeymoon Suite - Romantic and private</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-detail-card">
+                        <h4 class="text-gold mb-3"><i class="fas fa-concierge-bell me-2"></i>Amenities</h4>
+                        <p>We provide a range of amenities to ensure your stay is comfortable and memorable.</p>
+                        
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Complimentary Wi-Fi</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Daily housekeeping</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Swimming pool access</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secure parking</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Breakfast options available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Standard Room</h5>
+                        <div class="price">R600/night</div>
+                        <p>Comfortable accommodation for solo travelers or couples</p>
+                        <ul class="list-unstyled">
+                            <li>Queen-size bed</li>
+                            <li>En-suite bathroom</li>
+                            <li>Air conditioning</li>
+                            <li>Tea/coffee facilities</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Deluxe Room</h5>
+                        <div class="price">R850/night</div>
+                        <p>Spacious rooms with additional amenities</p>
+                        <ul class="list-unstyled">
+                            <li>King-size bed</li>
+                            <li>Lounge area</li>
+                            <li>Work desk</li>
+                            <li>Mini refrigerator</li>
+                            <li>Enhanced toiletries</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Family Suite</h5>
+                        <div class="price">R1,200/night</div>
+                        <p>Perfect for families or small groups</p>
+                        <ul class="list-unstyled">
+                            <li>Two separate bedrooms</li>
+                            <li>Shared living area</li>
+                            <li>Kitchenette</li>
+                            <li>Two bathrooms</li>
+                            <li>Child-friendly amenities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering Services Details -->
+    <section id="catering" class="section-padding bg-warm">
+        <div class="container">
+            <h2 class="section-title">Catering & Decor Services</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="service-detail-card">
+                        <h4 class="text-gold mb-3"><i class="fas fa-utensils me-2"></i>Catering Options</h4>
+                        <p>Our culinary team creates delicious menus using fresh, local ingredients to make your event truly special.</p>
+                        
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Plated meals - Elegant served dinners</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Buffet service - Variety for all tastes</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Finger foods - Perfect for cocktail hours</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom menus - Tailored to your preferences</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Dietary accommodations - We cater to all needs</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-detail-card">
+                        <h4 class="text-gold mb-3"><i class="fas fa-paint-brush me-2"></i>Decor Services</h4>
+                        <p>Our decor team will transform your venue to match your vision and create the perfect atmosphere for your event.</p>
+                        
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Theme development and execution</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Table settings and centerpieces</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Lighting design</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Floral arrangements</span>
+                        </div>
+                        <div class="service-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom signage and displays</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Basic Catering</h5>
+                        <div class="price">R150/person</div>
+                        <p>Simple yet delicious meal service</p>
+                        <ul class="list-unstyled">
+                            <li>2 main course options</li>
+                            <li>2 side dishes</li>
+                            <li>Salad and bread</li>
+                            <li>Non-alcoholic beverages</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Premium Catering</h5>
+                        <div class="price">R250/person</div>
+                        <p>Elevated dining experience</p>
+                        <ul class="list-unstyled">
+                            <li>3 main course options</li>
+                            <li>4 side dishes</li>
+                            <li>Starter and dessert</li>
+                            <li>Premium beverages</li>
+                            <li>Waiting staff service</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h5>Decor Package</h5>
+                        <div class="price">From R2,500</div>
+                        <p>Transform your venue beautifully</p>
+                        <ul class="list-unstyled">
+                            <li>Consultation and planning</li>
+                            <li>Table settings and linens</li>
+                            <li>Basic centerpieces</li>
+                            <li>Venue dressing</li>
+                            <li>Setup and teardown</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title text-white">Ready to Create Memories?</h2>
+                    <p class="lead">Contact us today to discuss how we can make your special event or stay unforgettable.</p>
+                    <p>Our team is dedicated to providing personalized service that exceeds your expectations. Whether you're planning a wedding, need accommodation, or want to host an event, we're here to help.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <a href="index.html#contact" class="btn btn-custom btn-lg pulse">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+  <img src="assets/dieskuurlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+                    <p>Creating unforgettable moments in the heart of Postmasburg.</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <p>&copy; 2025 Die Skuur Guest House & Events. Crafted with love.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/19byv7S36w/?mibextid=wwXIfr" class="fab fa-facebook me-3" style="font-size: 1.5rem; color: var(--primary-gold);"></a>
+                        <a href="#" class="fab fa-instagram me-3" style="font-size: 1.5rem; color: var(--primary-gold);"></a>
+                        <a href="#" class="fab fa-whatsapp" style="font-size: 1.5rem; color: var(--primary-gold);"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar transparency on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .service-detail-card, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

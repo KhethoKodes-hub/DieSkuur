@@ -7,6 +7,9 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/dieskuurlogo.png">
+    <link href="https://cdn.jsdelivr.net/npm/lightgallery@2.4.0/css/lightgallery.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 
     <style>
         :root {
@@ -15,6 +18,7 @@
             --warm-cream: #F5F1E8;
             --forest-green: #2C5530;
             --soft-gray: #6C757D;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         * {
@@ -26,14 +30,16 @@
             line-height: 1.6;
             color: #333;
             background-color: var(--warm-cream);
+            overflow-x: hidden;
         }
 
         .hero-section {
             height: 100vh;
-            background: linear-gradient(135deg, rgba(44, 85, 48, 0.9), rgba(139, 69, 19, 0.8)), 
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23F5F1E8" width="1200" height="600"/><path fill="%23D4A574" opacity="0.3" d="M0,400 Q300,350 600,400 T1200,400 L1200,600 L0,600 Z"/><circle fill="%238B4513" opacity="0.2" cx="200" cy="150" r="100"/><circle fill="%232C5530" opacity="0.15" cx="1000" cy="200" r="150"/></svg>');
+            background: linear-gradient(135deg, rgba(44, 85, 48, 0.85), rgba(139, 69, 19, 0.85)), 
+                        url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
             display: flex;
             align-items: center;
             color: white;
@@ -58,16 +64,16 @@
         }
 
         .hero-title {
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: bold;
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
         }
 
         .hero-subtitle {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             margin-bottom: 2rem;
-            opacity: 0.9;
+            opacity: 0.95;
         }
 
         .btn-custom {
@@ -78,13 +84,32 @@
             font-size: 1.1rem;
             font-weight: 600;
             border-radius: 50px;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-custom:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, #E6C896, var(--primary-gold));
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-custom:hover:before {
+            width: 100%;
         }
 
         .btn-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(212, 165, 116, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.6);
             color: var(--deep-brown);
         }
 
@@ -97,48 +122,55 @@
 
         .floating-element {
             position: absolute;
-            opacity: 0.1;
+            opacity: 0.15;
             animation: float 6s ease-in-out infinite;
+            color: var(--primary-gold);
         }
 
         .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
         .floating-element:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
         .floating-element:nth-child(3) { top: 30%; left: 70%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { top: 70%; left: 20%; animation-delay: 1s; }
+        .floating-element:nth-child(5) { top: 40%; left: 85%; animation-delay: 3s; }
+        .floating-element:nth-child(6) { top: 15%; left: 65%; animation-delay: 5s; }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             color: var(--deep-brown);
             margin-bottom: 3rem;
             position: relative;
             text-align: center;
+            font-weight: 700;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -15px;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
+            width: 100px;
+            height: 4px;
             background: linear-gradient(90deg, var(--primary-gold), var(--forest-green));
+            border-radius: 2px;
         }
 
         .service-card {
             background: white;
             border-radius: 20px;
-            padding: 2rem;
+            padding: 2.5rem 2rem;
             margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.4s ease;
-            border: 1px solid rgba(212, 165, 116, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 165, 116, 0.25);
             overflow: hidden;
             position: relative;
+            height: 100%;
         }
 
         .service-card::before {
@@ -149,7 +181,7 @@
             width: 100%;
             height: 100%;
             background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
-            transition: left 0.6s ease;
+            transition: left 0.7s ease;
         }
 
         .service-card:hover::before {
@@ -157,57 +189,112 @@
         }
 
         .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transform: translateY(-12px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.15);
         }
 
         .service-icon {
-            font-size: 3rem;
+            font-size: 3.5rem;
             color: var(--primary-gold);
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            display: inline-block;
         }
 
         .service-card:hover .service-icon {
-            transform: scale(1.1) rotate(5deg);
+            transform: scale(1.15) rotate(5deg);
+            color: var(--forest-green);
         }
 
         .about-section {
             background: linear-gradient(135deg, var(--forest-green), var(--deep-brown));
             color: white;
-            padding: 5rem 0;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="%23D4A574" /></svg>');
+            transform: rotate(25deg);
         }
 
         .contact-info {
             background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--forest-green));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .contact-info:hover::after {
+            transform: scaleX(1);
         }
 
         .contact-info:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
         }
 
         .contact-icon {
-            font-size: 2rem;
+            font-size: 2.5rem;
             color: var(--primary-gold);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .contact-info:hover .contact-icon {
+            transform: scale(1.1);
         }
 
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
+            box-shadow: 0 2px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            padding: 8px 0;
         }
 
         .navbar-brand {
             font-size: 1.8rem;
             font-weight: bold;
             color: var(--deep-brown) !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            transition: var(--transition);
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(5deg);
         }
 
         .navbar-nav .nav-link {
@@ -215,28 +302,42 @@
             font-weight: 500;
             transition: all 0.3s ease;
             position: relative;
+            margin: 0 10px;
+            padding: 8px 5px !important;
         }
 
         .navbar-nav .nav-link::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 50%;
+            left: 0;
             width: 0;
-            height: 2px;
+            height: 3px;
             background: var(--primary-gold);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
+            transition: all 0.4s ease;
+            border-radius: 3px;
         }
 
-        .navbar-nav .nav-link:hover::after {
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
             width: 100%;
         }
 
         .footer {
-            background: var(--deep-brown);
+            background: linear-gradient(135deg, var(--deep-brown), #5a2d0c);
             color: white;
-            padding: 3rem 0;
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--forest-green));
         }
 
         .pulse {
@@ -258,25 +359,265 @@
         }
 
         .section-padding {
-            padding: 5rem 0;
+            padding: 6rem 0;
         }
 
         .quote-card {
-            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(44, 85, 48, 0.1));
-            border-left: 4px solid var(--primary-gold);
-            padding: 2rem;
-            border-radius: 10px;
-            margin: 2rem 0;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(44, 85, 48, 0.15));
+            border-left: 5px solid var(--primary-gold);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 3rem 0;
             font-style: italic;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 6rem;
+            color: rgba(212, 165, 116, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .gallery-section {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, var(--warm-cream), #fff);
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: var(--transition);
+            transform: scale(1);
+            height: 280px;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .testimonial-section {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(44, 85, 48, 0.1));
+            padding: 6rem 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 1rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(212, 165, 116, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 3px solid var(--primary-gold);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--forest-green);
+            transform: translateY(-5px);
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 165, 116, 0.15);
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            margin-right: 10px;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-gold);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .owl-dots {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .owl-dot {
+            display: inline-block;
+            margin: 0 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd !important;
+            transition: var(--transition);
+        }
+
+        .owl-dot.active {
+            background: var(--primary-gold) !important;
+            transform: scale(1.3);
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
         }
 
         @media (max-width: 768px) {
             .hero-title {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
             }
             .hero-subtitle {
-                font-size: 1.1rem;
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .section-padding {
+                padding: 4rem 0;
+            }
+            .service-card, .contact-info {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .btn-custom {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
             }
         }
     </style>
@@ -286,7 +627,8 @@
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#home">
-  <img src="assets/dieskuurlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+                <img src="assets/dieskuurlogo.png" alt="Die Skuur Logo" width="70" height="70" class="d-inline-block align-text-top me-2">
+                <span class="d-none d-md-inline">Die Skuur</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -294,14 +636,20 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
+                        <a class="nav-link active" href="">Home</a>
                     </li>
-                    <li class="nav-item">
+                    <!--<li class="nav-item">
                         <a class="nav-link" href="services.html">Services</a>
-                    </li>
+                    </li>-->
+                    <!--<li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>-->
                     <li class="nav-item">
                         <a class="nav-link" href="about.html">About</a>
                     </li>
+                    <!--<li class="nav-item">
+                        <a class="nav-link" href="testimonials.html">Testimonials</a>
+                    </li>-->
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">Contact</a>
                     </li>
@@ -322,6 +670,15 @@
             <div class="floating-element">
                 <i class="fas fa-bed" style="font-size: 3.5rem;"></i>
             </div>
+            <div class="floating-element">
+                <i class="fas fa-utensils" style="font-size: 2.8rem;"></i>
+            </div>
+            <div class="floating-element">
+                <i class="fas fa-ring" style="font-size: 3rem;"></i>
+            </div>
+            <div class="floating-element">
+                <i class="fas fa-spa" style="font-size: 2.5rem;"></i>
+            </div>
         </div>
         <div class="container">
             <div class="row">
@@ -330,11 +687,17 @@
                         <h1 class="hero-title">Die Skuur</h1>
                         <p class="hero-subtitle">Guest House & Events</p>
                         <p class="lead mb-4">Where unforgettable memories begin. From intimate weddings to comfortable stays, we create experiences that touch the heart in beautiful Postmasburg.</p>
-                        <a href="#services" class="btn btn-custom pulse">Discover Our Magic</a>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#services" class="btn btn-custom pulse">Discover Our Magic</a>
+                            <a href="#contact" class="btn btn-outline-light">Get In Touch</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        <a href="#services" class="position-absolute start-50 bottom-0 mb-5 text-center text-white" style="z-index: 5; transform: translateX(-50%);">
+            <i class="fas fa-chevron-down fa-2x" style="animation: bounce 2s infinite;"></i>
+        </a>
     </section>
 
     <!-- Services Section -->
@@ -342,37 +705,95 @@
         <div class="container">
             <h2 class="section-title">Our Heartfelt Services</h2>
             <div class="row">
-                <div class="col-lg-4 col-md-6">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <div class="service-card">
                         <div class="text-center">
                             <i class="fas fa-heart service-icon"></i>
                             <h4 class="text-gold mb-3">Weddings & Events</h4>
                             <p>Transform your special day into a fairytale. From intimate ceremonies to grand celebrations, we craft moments that last a lifetime with our expert event planning and stunning venues.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary mt-3">Learn More</a>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <div class="service-card">
                         <div class="text-center">
                             <i class="fas fa-bed service-icon"></i>
                             <h4 class="text-gold mb-3">Guest House</h4>
                             <p>Rest in comfort and style. Our cozy accommodations offer the perfect retreat, close enough to town convenience yet far enough for peaceful tranquility.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary mt-3">View Accommodations</a>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <div class="service-card">
                         <div class="text-center">
                             <i class="fas fa-utensils service-icon"></i>
                             <h4 class="text-gold mb-3">Catering & Decor</h4>
                             <p>Taste the love in every bite. Our culinary artistry combined with beautiful decor creates an atmosphere where every meal becomes a celebration.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary mt-3">See Options</a>
                         </div>
                     </div>
                 </div>
             </div>
             
             <div class="quote-card">
-                <p class="mb-0">"Coming soon - our very own restaurant where flavors meet memories, and every dish tells a story of warmth and hospitality."</p>
+                <p class="mb-0 text-center">"Coming soon - our very own restaurant where flavors meet memories, and every dish tells a story of warmth and hospitality."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Our Gallery</h2>
+            <p class="text-center mb-5 mx-auto" style="max-width: 700px;">Take a visual journey through our beautiful spaces and memorable events that we've had the privilege of hosting.</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item" data-lg-size="1600-1067">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wedding Venue">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1563492065599-3520f775eeed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Guest Room">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dining Area">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cozy Bedroom">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Event Setup">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Comfortable Living Space">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1481833761820-0509d3217039?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Outdoor Area">
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Food Presentation">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-custom">View Full Gallery</a>
             </div>
         </div>
     </section>
@@ -386,22 +807,71 @@
                     <p class="lead">Born from a dream to create something beautiful, Die Skuur Guest House and Events represents our passion for hospitality and celebration.</p>
                     <p>We believe that every guest deserves to feel at home, and every event should be a masterpiece of joy. Located in the heart of Gatkoppies, Postmasburg, we're perfectly positioned to offer you the best of both worlds - the serenity of countryside living with convenient access to town.</p>
                     <p>Our journey began with a simple vision: to create a space where love stories unfold, where travelers find rest, and where every moment becomes a cherished memory.</p>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-outline-light me-3">Get In Touch</a>
+                        <a href="#" class="btn btn-custom">Virtual Tour</a>
+                    </div>
                 </div>
                 <div class="col-lg-6 text-center">
                     <div class="about-illustration">
-                        <i class="fas fa-home" style="font-size: 8rem; color: rgba(212, 165, 116, 0.3);"></i>
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Die Skuur Property" class="img-fluid rounded shadow" style="max-height: 400px;">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Testimonials Section 
+    <section id="testimonials" class="testimonial-section">
+        <div class="container">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <div class="owl-carousel owl-theme">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Our wedding at Die Skuur was nothing short of magical. The attention to detail, the beautiful setting, and the exceptional service made our special day absolutely perfect.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Sarah Johnson</h5>
+                            <small class="text-muted">Wedding Client</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">We stayed at Die Skuur during our trip through the Northern Cape. The rooms were comfortable, the breakfast was delicious, and the hosts made us feel like family.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Brown">
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Michael Brown</h5>
+                            <small class="text-muted">Guest House Visitor</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The team at Die Skuur helped us organize a corporate retreat for our company. The facilities were perfect, the catering was exceptional, and everything ran smoothly.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Lisa van der Merwe">
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Lisa van der Merwe</h5>
+                            <small class="text-muted">Corporate Event Planner</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>-->
+
     <!-- Contact Section -->
     <section id="contact" class="section-padding bg-warm">
         <div class="container">
             <h2 class="section-title">Connect With Us</h2>
-            <div class="row">
-                <div class="col-lg-6">
+            <div class="row mb-5">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <div class="contact-info">
                         <div class="text-center">
                             <i class="fas fa-phone contact-icon"></i>
@@ -411,7 +881,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-lg-4 col-md-6 mb-4">
                     <div class="contact-info">
                         <div class="text-center">
                             <i class="fas fa-envelope contact-icon"></i>
@@ -421,16 +891,30 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="contact-info">
+                        <div class="text-center">
+                            <i class="fas fa-clock contact-icon"></i>
+                            <h4 class="text-gold mb-3">Operating Hours</h4>
+                            <p class="mb-1"><strong>Reception:</strong> 7:00 AM - 9:00 PM</p>
+                            <p class="mb-0"><strong>Check-in:</strong> From 2:00 PM</p>
+                        </div>
+                    </div>
+                </div>
             </div>
             
-            <div class="row mt-5">
-                <div class="col-12">
-                    <div class="contact-info">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-info p-4">
                         <div class="text-center">
                             <i class="fas fa-map-marker-alt contact-icon"></i>
                             <h4 class="text-gold mb-3">Find Us</h4>
                             <p class="mb-0">Plot 223 Gatkoppies Plotte<br>Postmasburg, Northern Cape, South Africa</p>
-                            <p class="mt-3"><em>Where the journey to your perfect experience begins</em></p>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-custom me-2"><i class="fas fa-directions me-2"></i>Get Directions</a>
+                                <a href="#" class="btn btn-outline-primary"><i class="fas fa-download me-2"></i>Download Brochure</a>
+                            </div>
+                            <p class="mt-4 mb-0"><em>Where the journey to your perfect experience begins</em></p>
                         </div>
                     </div>
                 </div>
@@ -442,25 +926,94 @@
     <footer class="footer">
         <div class="container">
             <div class="row">
-                <div class="col-lg-6">
-  <img src="assets/dieskuurlogo.png" alt="Logo" width="80" height="80" class="d-inline-block align-text-top">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <img src="assets/dieskuurlogo.png" alt="Die Skuur Logo" width="90" height="90" class="mb-3">
                     <p>Creating unforgettable moments in the heart of Postmasburg.</p>
-                </div>
-                <div class="col-lg-6 text-lg-end">
-                    <p>&copy; 2025 Die Skuur Guest House & Events. Crafted with love.</p>
-                    <div class="social-links">
-                        <i href="https://www.facebook.com/share/19byv7S36w/?mibextid=wwXIfr
-" class="fab fa-facebook me-3" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
-                        <i class="fab fa-instagram me-3" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
-                        <i class="fab fa-whatsapp" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
+                    <div class="social-links mt-3">
+                        <a href="https://www.facebook.com/share/19byv7S36w/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tripadvisor"></i></a>
                     </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-gold mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#services" class="text-white text-decoration-none">Services</a></li>
+                        <li class="mb-2"><a href="#gallery" class="text-white text-decoration-none">Gallery</a></li>
+                        <li class="mb-2"><a href="#about" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="text-gold mb-4">Subscribe to Our Newsletter</h5>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email address" aria-label="Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                        <small class="text-white-50">Stay updated with our latest offers and events</small>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light opacity-10">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Die Skuur Guest House & Events. Crafted with <i class="fas fa-heart text-danger"></i></p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+                    </p>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.4.0/lightgallery.umd.min.js"></script>
+    
     <script>
+        // Initialize testimonial carousel
+        $(document).ready(function(){
+            $('.owl-carousel').owlCarousel({
+                loop: true,
+                margin: 20,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    768: {
+                        items: 2
+                    },
+                    992: {
+                        items: 3
+                    }
+                }
+            });
+            
+            // Initialize lightGallery
+            lightGallery(document.getElementById('gallery'), {
+                selector: '.gallery-item',
+                download: false,
+                zoom: true,
+                thumbnail: true
+            });
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -471,6 +1024,12 @@
                         behavior: 'smooth',
                         block: 'start'
                     });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
                 }
             });
         });
@@ -478,10 +1037,21 @@
         // Navbar transparency on scroll
         window.addEventListener('scroll', function() {
             const navbar = document.querySelector('.navbar');
+            const backToTop = document.querySelector('.back-to-top');
+            
             if (window.scrollY > 100) {
                 navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.classList.add('scrolled');
             } else {
                 navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Show/hide back to top button
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
             }
         });
 
@@ -495,15 +1065,36 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                    observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('.service-card, .contact-info').forEach(el => {
+        document.querySelectorAll('.service-card, .contact-info, .gallery-item, .testimonial-card').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
             observer.observe(el);
         });
+
+        // Back to top functionality
+        document.querySelector('.back-to-top').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add bounce animation to chevron
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+                40% {transform: translateY(-20px) translateX(-50%);}
+                60% {transform: translateY(-10px) translateX(-50%);}
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
